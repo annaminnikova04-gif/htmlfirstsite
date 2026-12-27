@@ -1,27 +1,26 @@
 <!DOCTYPE html>
 <html lang="ru">
   <head>
+    <link rel="stylesheet" href="style.css">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Танцевальная студия- Запись на пробный урок</title>
     <meta name="description" content="Танцевальная студия RITMO: современные направления, профессиональные преподаватели и уютная атмосфера. Запишитесь на пробный урок!">
-    <link rel="icon" href="img/favicon.svg">
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/img/favicon.svg">
     <meta name="theme-color" content="#1A40E7">
     <meta property="og:title" content="Танцевальная студия">
-    <meta property="og:image" content="img/preview.jpg">
+    <meta property="og:image" content="https://example.com/assets/img/preview.jpg">
     <meta property="og:description" content="Современные направления, профессиональные преподаватели. Запишитесь на пробный урок!">
   </head>
   <body>
     <header>
-      <a href="#content">Перейти к основному содержанию</a>
-    <h1 style="color: #1A40E7;">Танцевальная студия RITMO</h1>
-    <nav aria-label="Основная напигация">
-      <ul>
-        <li><a href="#about">О нас</a></li>
-        <li><a href="#types">Направления</a></li>
-        <li><a href="#teachers">Преподаватели</a></li>
-        <li><a href="#schedule">Расписание</a></li>
+      <a class="visually-hidden" href="#content">Перейти к основному содержанию</a>
+    <nav class="nav" aria-label="Основная напигация">
+      <ul class="nav__list">
+        <li class="nav__item"><a class="nav__link" href="#about" aria-current="page">О нас</a></li>
+        <li class="nav__item"><a class="nav__link" href="#types">Направления</a></li>
+        <li class="nav__item"><a class="nav__link" href="#teachers">Преподаватели</a></li>
+        <li class="nav__item"><a class="nav__link" href="#schedule">Расписание</a></li>
       </ul>
       </nav>
     <p><a href="#join">Записаться на занятие</a></p>
@@ -31,7 +30,7 @@
    <section id="about">
     <h2>Наша философия</h2>
     <blockquote>
-    <p style="color: #14161E; background-color: rgb(231 234 253);">Для меня танец- это не просто движение под музыку, а возможностьвыразить себя, преодолеть сомнения и почувствовать свободу. Я создал эту школу, чтобы каждый человек, независимо от возраста и опыта, мог найти свой ритм и получать удовольствие от танца.</p>
+    <p class="lead" style="color: #14161E; background-color: rgb(231 234 253);">Для меня танец- это не просто движение под музыку, а возможностьвыразить себя, преодолеть сомнения и почувствовать свободу. Я создал эту школу, чтобы каждый человек, независимо от возраста и опыта, мог найти свой ритм и получать удовольствие от танца.</p>
     </blockquote>
     <p>Арсений Быков, основатель студии</p>
     </section>
@@ -48,6 +47,7 @@
        </p>
        <p>Наш ближайший открытый урок состоится
        <time datetime="2026-05-25">25 мая 2026 года</time>
+       <p class="note"> Важно:</p>
        </p>
        <p>Вдохновляйтесь мировыми звездами танца на
        <a href="https://www.youtube.com" hreflang="en" target="_blank" rel="noopener noreferrer">YouTube (англоязычный ресурс)</a>
@@ -76,7 +76,7 @@
       Виды танцев
      </a>
      
-     <video src="img/lingua.mp4" width="640" height="360" poster="assets/media/poster.jpg" controls>
+     <video src="assets/media/lingua.mp4" width="640" height="360" poster="assets/media/poster.jpg" controls>
      <track src="assets/media/lingua.ru.vtt" kind="subtitles"
        srclang="ru" label="Русский" default>
      <track src="assets/media/lingua.en.vtt" kind="subtitles"
@@ -171,7 +171,7 @@
           <p>
             <label for="phone">Телефон в формате +7XXXXXXXXXX</label>
             <input type="tel" id="phone" name="phone" autocomplete="tel"
-                   pattern="\+7[0-9]{10}" title="Знак + и 11 цифр без пробелов, например +79001234567">
+                   pattern="\+7[0-9]{10}" title="Знак + и 11 цифр без пробелов, например +79001234567" placeholder="+7 900 123-45-67">
           </p>
           <p>
             <label for="date">Желаемая дата</label>
@@ -203,7 +203,22 @@
             <label for="message">Комментарий, не больше 500 знаков</label>
             <textarea id="message" name="message" rows="4" maxlength="500"></textarea>
           </p>
+          <p>
+            <label>
+              <input type="checkbox" name="consent" value="yes" required>
+              Согласен на обработку персональных данных
+            </label>
+          </p>
+          <p>
+            <label>
+              <input type="checkbox" name="remind" value="yes" role="switch" checked>
+              Напомнить о занятии письмом
+            </label>
+          </p>
           <button type="submit">Отправить заявку</button>
+          <p>
+            <button type="reset" aria-disabled="true">Очистить форму</button>
+          </p>
         </form>
        </section>
        <section id="signup">
@@ -217,6 +232,7 @@
              <label for="email">Электронная почта</label>
              <input type="text" id="email" name="email">
            </p>
+           <aside class="sidenote">Обратная связь</aside>
            <p>
              <label for="message">Комментарий</label>
              <textarea id="message" name="message" rows="4"></textarea>
@@ -230,5 +246,6 @@
        <p><span aria-hidden="true">*</span>
        </p><a href="mailto:info@example.org">info@example.org</a></p>
      </footer>
+    <a class="to-top" href="#content">Наверх</a>
   </body>
 </html>        
