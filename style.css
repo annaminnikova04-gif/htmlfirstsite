@@ -989,3 +989,34 @@
     scroll-behavior: auto;
   }
 }
+@layer components {
+  /* Шаги участия – ряд карточек. Список остаётся списком:
+     номера шагов несут смысл, поэтому маркер не убирается,
+     а переносится внутрь пункта. */
+  main ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    padding-inline-start: 0;
+    list-style-position: inside;
+  }
+
+  /* Гибкая запись: базовый размер карточки – 14rem, свободное
+     место и нехватка делятся между карточками поровну. Базовый
+     размер решает, сколько карточек встанет в строку, поэтому
+     медиазапросы для этого не нужны. */
+  main ol > li {
+    flex: 1 1 14rem;
+
+    /* Флекс-элемент по умолчанию не сжимается меньше своего
+       содержимого: у него min-inline-size: auto. Явный ноль
+       снимает ограничение и спасает от переполнения. */
+    min-inline-size: 0;
+
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-s);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+  }
+}
+
