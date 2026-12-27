@@ -221,7 +221,45 @@
           </p>
         </form>
        </section>
-       <section id="signup">
+      <section id="signup">
+  <h2>Запись</h2>
+
+  <form>
+    <p>
+      <label for="name">Имя</label>
+      <input id="name" name="name" type="text" required>
+    </p>
+
+    <p>
+      <label for="email">Электронная почта</label>
+      <input id="email" name="email" type="email" required>
+    </p>
+
+    <p>
+      <label for="comment">Комментарий</label>
+      <textarea id="comment" name="comment"></textarea>
+    </p>
+
+    <fieldset>
+      <legend>Дополнительно</legend>
+
+      <label>
+        <input type="checkbox" name="consent" required>
+        Согласен на обработку персональных данных
+      </label>
+
+      <label>
+        <input type="checkbox" name="remind" checked>
+        Напомнить о занятии письмом
+      </label>
+    </fieldset>
+
+    <p>
+      <button type="submit">Отправить заявку</button>
+    </p>
+  </form>
+</section>
+     /* <section id="signup"> * /
          <h2>Запись</h2>
          <form action="https://example.org/signup" method="post">
            <p>
