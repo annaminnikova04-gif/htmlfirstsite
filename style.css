@@ -1,0 +1,1373 @@
+/* Танцевальная студия RITMO */
+
+@layer reset, base, components;
+
+/* Шрифты проекта: одно правило на начертание и подмножество. */
+
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/pt-sans-cyrillic-400-normal.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/pt-sans-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/pt-sans-cyrillic-700-normal.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/pt-sans-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/oswald-cyrillic-700-normal.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/oswald-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  :where(h1, h2, h3, h4, p, ul, ol, figure, blockquote) {
+    margin-block: 0;
+  }
+
+  :where(img, video, iframe) {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  :where(input, button, textarea, select) {
+    font: inherit;
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    --color-bg: #FBFBFD;
+    --color-text: #14161E;
+    --color-accent: #1A40E7;
+    --color-surface: #E7EAFD;
+    --color-note: #8A1C1C;
+    --color-footer-bg: #14161E;
+    --color-footer-text: #F3F5FE;
+
+    /* Шрифтовые стеки проекта: роль, а не название шрифта */
+    --font-base: "PT Sans", Arial, sans-serif;
+    --font-display: "Oswald", "PT Sans", Arial, sans-serif;
+
+    /* Шкала кеглей: базовый размер и ступени с коэффициентом 1,25 */
+    --text-base: 1rem;
+    --text-md: calc(var(--text-base) * 1.25);
+    --text-lg: calc(var(--text-md) * 1.25);
+    --text-xl: calc(var(--text-lg) * 1.25);
+
+    /* Интерлиньяж числом без единицы: потомки считают его от своего кегля */
+    --leading-text: 1.55;
+    --leading-tight: 1.15;
+
+    /* Мера строки: столько знаков в строке читается без усилий */
+    --measure: 68ch;
+
+    /* Шкала интервалов: один набор расстояний на весь проект */
+    --space-3xs: 0.25rem;
+    --space-2xs: 0.5rem;
+    --space-xs: 0.75rem;
+    --space-s: 1rem;
+    --space-m: 1.5rem;
+    --space-l: 2.5rem;
+    --space-xl: 4rem;
+
+    /* Полоса набора страницы и поля по краям окна */
+    --page-measure: 64rem;
+    --page-gutter: var(--space-m);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #14161E;
+      --color-text: #F3F5FE;
+      --color-accent: #A9BCFF;
+      --color-surface: #1E2233;
+      --color-note: #FFB4A9;
+      --color-footer-bg: #0B0C12;
+      --color-footer-text: #F3F5FE;
+    }
+  }
+
+  body {
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    font-family: var(--font-base);
+    font-size: var(--text-base);
+    line-height: var(--leading-text);
+  }
+
+  /* Полоса набора: ширина по направлению письма, свободное место
+     поровну с обеих сторон строки */
+  main {
+    max-inline-size: var(--page-measure);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+    padding-block: var(--space-l);
+  }
+
+  :where(header, footer) {
+    padding-inline: var(--page-gutter);
+    padding-block: var(--space-m);
+  }
+
+  /* Вертикальный ритм потока: интервал получает каждый сосед,
+     кроме первого, поэтому лишних отступов по краям не возникает */
+  :where(main, main section) > * + * {
+    margin-block-start: var(--space-s);
+  }
+
+  /* Разделы отделены сильнее, чем блоки внутри раздела */
+  main > section + section {
+    margin-block-start: var(--space-xl);
+  }
+
+  figcaption {
+    margin-block-start: var(--space-2xs);
+  }
+
+  /* Заголовки верхних уровней набраны акцентным шрифтом */
+  :where(h1, h2) {
+    font-family: var(--font-display);
+  }
+
+  /* Заголовки набраны плотнее текста и переносятся по смыслу */
+  :where(h1, h2, h3) {
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-xl);
+  }
+
+  h2 {
+    font-size: var(--text-lg);
+  }
+
+  h3 {
+    font-size: var(--text-md);
+  }
+
+  /* Мера строки ограничивает абзац, а не всю страницу */
+  p {
+    max-inline-size: var(--measure);
+  }
+
+  :where(ul, ol) {
+    padding-inline-start: 1.5em;
+  }
+
+  /* Прописные без разрядки читаются хуже: интервал задан в em */
+  figcaption {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Служебный текст мельче основного: em считается от кегля родителя */
+  footer {
+    font-size: 0.875em;
+  }
+}
+
+@layer components {
+  h1 {
+    color: var(--color-accent);
+  }
+
+  main a {
+    color: var(--color-accent);
+  }
+
+  header {
+    background-image: linear-gradient(to bottom, var(--color-surface), var(--color-bg));
+  }
+
+  /* Вводный абзац: акцент по началу строки, а не слева */
+  .lead {
+    padding-block: var(--space-s);
+    padding-inline: var(--space-m);
+    border-inline-start: var(--space-3xs) solid var(--color-accent);
+    background-color: var(--color-surface);
+  }
+
+  .note {
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-s);
+    color: var(--color-note);
+    background-color: color-mix(in oklab, var(--color-note) 8%, transparent);
+  }
+
+  footer {
+    color: var(--color-footer-text);
+    background-color: var(--color-footer-bg);
+  }
+
+  footer a {
+    color: currentColor;
+  }
+}
+
+@layer base {
+  /* Контекст форматирования блока: раздел считает вынесенный блок
+     своим, и обтекание не выходит за его нижнюю границу */
+  main section {
+    display: flow-root;
+  }
+}
+
+@layer components {
+  /* Доступное скрытие: элемент уходит с экрана, но остаётся
+     в потоке документа и в дереве доступности. Содержимое
+     обрезается, перенос строки запрещён, размер оставлен
+     ненулевым – иначе часть браузеров пропускает элемент. */
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  header nav ul {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+
+  /* Пункты встают в строку: строчно-блочные элементы следуют
+     друг за другом по направлению строки, как слова */
+  header nav li {
+    display: inline-block;
+  }
+
+  /* Строчный элемент размеров не принимает, и его отступы по
+     блочной оси в раскладке не учитываются. Строчно-блочный
+     принимает, поэтому у ссылки появляется область нажатия. */
+  header nav a {
+    display: inline-block;
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-xs);
+  }
+
+  /* Заметка на поле: вынесена из потока к концу строки,
+     ширина ограничена, внешний отступ отделяет её от текста */
+  .sidenote {
+    float: inline-end;
+    inline-size: 18rem;
+    max-inline-size: 45%;
+    margin-inline-start: var(--space-m);
+    margin-block-end: var(--space-s);
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-s);
+    border-inline-start: var(--space-3xs) solid var(--color-accent);
+    background-color: var(--color-surface);
+    font-size: 0.875em;
+  }
+}
+
+@layer base {
+  :root {
+    /* Шкала скруглений: радиус задаётся ступенями, как кегль
+       и интервал, а не подбирается у каждого блока заново */
+    --radius-s: 0.375rem;
+    --radius-m: 0.75rem;
+    --radius-l: 1.5rem;
+
+    /* Цвет тени отдельным токеном: он меняется вместе с темой */
+    --shadow-color: #14161E;
+
+    /* Шкала возвышения: один источник света, смещение только
+       по блочной оси, два слоя дают мягкий край и глубину */
+    --shadow-s: 0 1px 2px color-mix(in oklab, var(--shadow-color) 14%, transparent);
+    --shadow-m: 0 2px 4px color-mix(in oklab, var(--shadow-color) 10%, transparent),
+                0 8px 24px color-mix(in oklab, var(--shadow-color) 14%, transparent);
+    --shadow-l: 0 4px 8px color-mix(in oklab, var(--shadow-color) 10%, transparent),
+                0 16px 40px color-mix(in oklab, var(--shadow-color) 18%, transparent);
+  }
+
+  /* В тёмной теме тень той же плотности почти не видна: цвет
+     берётся чёрный, плотность выше, а разницу поверхностей
+     держит прежде всего фон, а не тень */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --shadow-color: #000000;
+      --shadow-s: 0 1px 2px color-mix(in oklab, var(--shadow-color) 40%, transparent);
+      --shadow-m: 0 2px 4px color-mix(in oklab, var(--shadow-color) 32%, transparent),
+                  0 8px 24px color-mix(in oklab, var(--shadow-color) 44%, transparent);
+      --shadow-l: 0 4px 8px color-mix(in oklab, var(--shadow-color) 32%, transparent),
+                  0 16px 40px color-mix(in oklab, var(--shadow-color) 52%, transparent);
+    }
+  }
+}
+
+@layer components {
+  /* Медиа скруглено по шкале */
+  :where(figure, video, iframe) {
+    border-radius: var(--radius-m);
+  }
+
+  /* Скругление контейнера само по себе содержимое не обрезает:
+     изображение остаётся прямоугольным, пока не задана обрезка.
+     Значение clip обрезает, не делая блок прокручиваемым. */
+  /* Ширину карточки задаёт рисунок, а не колонка текста */
+  figure {
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    overflow: clip;
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-m);
+  }
+
+  figcaption {
+    padding-block-end: var(--space-2xs);
+    padding-inline: var(--space-s);
+  }
+
+  /* Тонкая тень отделяет шапку от содержимого страницы */
+  header {
+    box-shadow: var(--shadow-s);
+  }
+
+  .lead {
+    border-radius: var(--radius-s);
+  }
+
+  /* Светлые иллюстрации на тёмной странице бьют по глазам:
+     в тёмной теме их яркость и насыщенность приглушают */
+  @media (prefers-color-scheme: dark) {
+    main img {
+      filter: brightness(0.85) saturate(0.9);
+    }
+  }
+}
+
+@layer components {
+  /* Шапка – флекс-строка: контейнер раскладывает детей по главной
+     оси, а главная ось строки идёт по направлению письма, а не
+     слева направо. Поэтому при dir="rtl" навигация переходит
+     к началу строки сама, без отдельного правила. */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+  }
+
+  /* Расстояние между пунктами задаёт промежуток контейнера.
+     По поперечной оси пункты растянуты: это поведение
+     по умолчанию, и отдельного правила оно не требует. */
+  header nav ul {
+    display: flex;
+    gap: var(--space-xs);
+  }
+
+  /* Пункт больше не строчно-блочный: раскладкой строки занят
+     контейнер, а пункт – его элемент. Промежутки разметки
+     во флекс-контейнере не учитываются. */
+  header nav li {
+    display: flex;
+  }
+
+  /* Флекс-элемент сам может быть флекс-контейнером: ссылка
+     центрирует свой текст по обеим осям */
+  header nav a {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Рисунок и подпись – колонка: главная ось развёрнута, и
+     расстояние между ними задаёт тот же gap. Прежний внешний
+     отступ подписи убран: промежуток не заменяет отступы,
+     а складывается с ними. */
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    align-items: start;
+  }
+
+  /* Общее правило – не растягивать содержимое, чтобы рисунок
+     сохранил пропорции; исключение для подписи задано ей самой */
+  figcaption {
+    align-self: stretch;
+    margin-block-start: 0;
+  }
+}
+
+@layer components {
+  /* Шаги участия – ряд карточек. Список остаётся списком:
+     номера шагов несут смысл, поэтому маркер не убирается,
+     а переносится внутрь пункта. */
+  main ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    padding-inline-start: 0;
+    list-style-position: inside;
+  }
+
+  /* Гибкая запись: базовый размер карточки – 14rem, свободное
+     место и нехватка делятся между карточками поровну. Базовый
+     размер решает, сколько карточек встанет в строку, поэтому
+     медиазапросы для этого не нужны. */
+  main ol > li {
+    flex: 1 1 14rem;
+
+    /* Флекс-элемент по умолчанию не сжимается меньше своего
+       содержимого: у него min-inline-size: auto. Явный ноль
+       снимает ограничение и спасает от переполнения. */
+    min-inline-size: 0;
+
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-s);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+  }
+}
+
+@layer components {
+  /* Частые вопросы – сетка. Колонки описаны один раз, и их
+     количество сетка считает сама: auto-fit укладывает
+     столько дорожек не меньше 16rem, сколько поместится,
+     а 1fr делит между ними остаток. Медиазапросы для этого
+     не нужны: решение принимает содержимое, а не окно. */
+  main section:has(details) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+
+    /* Промежутки разные по осям: по блочной оси расстояние
+       крупнее, иначе строки сливаются друг с другом */
+    gap: var(--space-m) var(--space-s);
+  }
+
+  /* Расстояние в сетке задаёт промежуток, поэтому прежний
+     отступ соседа убран: иначе они складываются */
+  main section:has(details) > * + * {
+    margin-block-start: 0;
+  }
+
+  /* Заголовок занимает всю ширину сетки: от первой линии
+     до последней. Номер -1 – последняя линия, и он не
+     зависит от того, сколько колонок получилось. */
+  main section:has(details) > h2 {
+    grid-column: 1 / -1;
+  }
+
+  /* Карточка вопроса: сетка растягивает её по высоте строки,
+     поэтому фон и внутренние отступы читаются как карточка */
+  main section:has(details) details {
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-s);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+  }
+
+  main section:has(details) summary {
+    font-weight: 700;
+  }
+}
+
+@layer base {
+  /* Каркас страницы: три области по блочной оси. Описание
+     области – картинка из имён, а не номера линий, поэтому
+     каркас читается прямо в таблице стилей. */
+  body {
+    display: grid;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+
+    /* Остаток высоты окна забирает строка основной части,
+       поэтому на короткой странице подвал стоит у нижнего
+       края окна, а не поднимается к тексту */
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100dvb;
+  }
+
+  header { grid-area: header; }
+  main { grid-area: main; }
+  footer { grid-area: footer; }
+
+  /* Полосу набора задаёт сетка, а не ограничение ширины:
+     крайние дорожки – поля страницы, средняя – колонка
+     содержимого. Имена линий со словами start и end задают
+     области: content – середина, full – от края до края. */
+  main {
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--page-gutter), 1fr)
+      [content-start] minmax(0, var(--page-measure)) [content-end]
+      minmax(var(--page-gutter), 1fr) [full-end];
+    max-inline-size: none;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  /* Содержимое по умолчанию встаёт в колонку содержимого.
+     Строки создаёт авторазмещение: сколько разделов,
+     столько неявных строк. */
+  main > * {
+    grid-column: content;
+  }
+}
+
+@layer components {
+  /* Выделенный раздел выходит за полосу набора: фон идёт
+     от края до края, а его собственные поля не дают тексту
+     прилипнуть к границам окна */
+  #signup {
+    grid-column: full;
+    padding-block: var(--space-l);
+    padding-inline: var(--page-gutter);
+    background-color: var(--color-surface);
+  }
+}
+
+@layer components {
+  /* Контейнер рисунка становится точкой отсчёта: смещения
+     абсолютно позиционированной подписи считаются от
+     ближайшего позиционированного предка, а не от окна */
+  figure {
+    position: relative;
+  }
+
+  /* Подпись – плашка поверх изображения. Абсолютное
+     позиционирование убирает её из потока, поэтому высоту
+     контейнера задаёт только рисунок. Смещения логические:
+     inset-inline растягивает плашку по строке,
+     inset-block-end прижимает её к концу блочной оси. */
+  figcaption {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-s);
+    color: var(--color-footer-text);
+    background-color: color-mix(in oklab, var(--shadow-color) 72%, transparent);
+  }
+
+  /* Строка заголовков не уезжает с экрана, пока видна сама
+     таблица: до порога элемент ведёт себя как обычный,
+     после – держится у края окна. Порог обязателен:
+     без смещения прилипать некуда. Порядок наложения
+     поднимает её над строками, которые проезжают под ней. */
+  thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-xs);
+    background-color: var(--color-bg);
+    text-align: start;
+  }
+
+  /* Ссылка к началу страницы прижата к окну, а не к документу:
+     содержащий блок у фиксированного элемента – окно, поэтому
+     прокрутка её не уносит. Размер не меньше 44 пикселей:
+     по ней попадают пальцем. */
+  .to-top {
+    position: fixed;
+    inset-block-end: var(--space-s);
+    inset-inline-end: var(--space-s);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding-inline: var(--space-s);
+    border-radius: var(--radius-l);
+    color: var(--color-bg);
+    background-color: var(--color-accent);
+    box-shadow: var(--shadow-m);
+    text-decoration: none;
+  }
+
+  /* Якорь не должен оказаться под липкой строкой: отступ
+     прокрутки оставляет над целью перехода свободное место */
+  :root {
+    scroll-padding-block-start: var(--space-l);
+  }
+}
+
+@layer components {
+  /* Мобильный первым: базовое правило описывает узкий экран
+     и не требует никаких условий. Шапка собрана в колонку,
+     содержимое прижато к началу строки. Это состояние
+     получат и старые браузеры, и устройства, о которых
+     автор ничего не знает. */
+  header {
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-xs);
+  }
+
+  /* Порог взят по содержимому: на этой ширине заголовок и
+     меню встают в строку, не задевая друг друга. Единица
+     относительная – при увеличенном кегле страницы порог
+     сдвигается вместе с текстом, чего не делает px. */
+  @media (width >= 48rem) {
+    header {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-m);
+    }
+  }
+}
+
+@layer base {
+  /* Поля страницы меняет не правило раскладки, а токен:
+     одно объявление в медиазапросе переносится на все блоки,
+     которые считают расстояния от --page-gutter */
+  @media (width >= 48rem) {
+    :root {
+      --page-gutter: var(--space-l);
+    }
+  }
+}
+
+@layer components {
+  /* Печать – отдельный носитель. Элемент, прижатый к окну,
+     на бумаге превращается в штамп поверх текста; фоновая
+     заливка расходует краску и снижает контраст. */
+  @media print {
+    .to-top {
+      display: none;
+    }
+
+    header {
+      background-image: none;
+      box-shadow: none;
+    }
+
+    main {
+      padding-block: 0;
+    }
+  }
+}
+
+@layer components {
+  /* Карточка вопроса – контейнер. Тип inline-size говорит:
+     инлайн-размер карточки задаёт сетка, а не содержимое,
+     поэтому его можно измерять и спрашивать о нём. Имя нужно,
+     чтобы запрос обращался именно к карточке: без имени он
+     попадёт в ближайший контейнер, каким бы он ни был. */
+  main section:has(details) details {
+    container: card / inline-size;
+  }
+
+  /* Вопрос в тесной карточке набран основным кеглем */
+  main section:has(details) summary {
+    font-size: var(--text-base);
+  }
+
+  /* Карточке хватило места – вопрос набран крупнее. Решение
+     принимает ширина карточки, а не ширина окна, поэтому на
+     узком экране, где карточка стоит одна в строке, кегль
+     крупнее, чем на широком, где карточки делят сетку. */
+  @container card (width >= 22rem) {
+    main section:has(details) summary {
+      font-size: var(--text-md);
+    }
+
+    main section:has(details) details p {
+      max-inline-size: 60ch;
+    }
+  }
+
+  /* Форма записи – второй контейнер со своим именем и своим
+     порогом: он не совпадает с порогом карточки, потому что
+     речь о другом содержимом */
+  #signup form {
+    container: signup / inline-size;
+  }
+
+  /* Базовое состояние строки формы – подпись над полем:
+     в узком контейнере рядом они не помещаются */
+  #signup form p {
+    display: grid;
+    gap: var(--space-3xs);
+  }
+
+  @container signup (width >= 30rem) {
+    /* Колонка подписей – доля инлайн-размера контейнера.
+       Единица cqi действует у потомков контейнера, но не
+       у самого контейнера: внутри него она сослалась бы
+       на контейнер снаружи. */
+    #signup form p {
+      grid-template-columns: 30cqi 1fr;
+      align-items: center;
+      gap: var(--space-s);
+    }
+  }
+}
+
+@layer base {
+  /* Кегль заголовка задан диапазоном. Нижняя и верхняя
+     границы взяты из шкалы кеглей, а предпочитаемое значение
+     складывается из постоянной части в rem и доли инлайн-
+     размера окна. Слагаемое в rem обязательно: значение,
+     собранное из одних vi, при увеличенном кегле страницы
+     не меняется, и масштабирование перестаёт работать. */
+  h1 {
+    font-size: clamp(var(--text-lg), 1.25rem + 0.75vi, var(--text-xl));
+  }
+
+  /* Тот же диапазон вместо постоянного расстояния: на узком
+     экране разделы отделены мягче, на широком – сильнее,
+     и порог для этого не нужен */
+  main > section + section {
+    margin-block-start: clamp(var(--space-l), 1rem + 3vi, var(--space-xl));
+  }
+}
+
+@layer components {
+  /* Ограничение вместо фиксации: из двух величин берётся
+     меньшая, поэтому в узком контейнере карточка занимает
+     его целиком, а на широком не вырастает больше предела.
+     Прежнее значение fit-content ширину задавало рисунку,
+     то есть содержимому, а не месту. */
+  figure {
+    inline-size: min(100%, 28rem);
+  }
+
+  /* Пропорции вместо высоты: ширину задаёт раскладка, а высоту
+     браузер считает от ширины. Атрибуты width и height в
+     разметке при этом остаются – они нужны, чтобы место под
+     кадр было занято до загрузки и раскладка не дёрнулась. */
+  iframe {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@layer components {
+  /* Элемент picture сам по себе строчный: он только выбирает
+     источник, а рисует изображение вложенный img. Блочное
+     отображение убирает зазор под строкой. */
+  picture {
+    display: block;
+  }
+
+  /* Мобильный первым: на узком экране кадр квадратный.
+     Ширину задаёт контейнер, высоту – отношение сторон,
+     а object-fit решает, что делать, когда пропорции файла
+     и пропорции места не совпадают: cover заполняет место
+     и обрезает лишнее, не искажая картинку. */
+  picture img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: var(--radius-m);
+  }
+
+  /* На широком экране место под картинку шире, чем выше,
+     и источник отдаёт широкий кадр того же сюжета */
+  @media (width >= 40rem) {
+    picture img {
+      aspect-ratio: 16 / 9;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    /* Токены поля: фон, рамка и цвет подсказки живут отдельно
+       от цветов текста страницы, потому что меняются своей
+       парой значений и в светлой, и в тёмной теме */
+    --field-bg: #FFFFFF;
+    --field-border: #6B7080;
+    --field-invalid: #8A1C1C;
+    --field-placeholder: #5B6072;
+
+    /* Наименьшая область нажатия: 2,75rem – это 44 пикселя
+       при базовом кегле, предел для пальца на экране */
+    --field-size: 2.75rem;
+
+    /* Кольцо фокуса одной записью на весь проект */
+    --ring-width: 2px;
+    --ring-offset: 2px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --field-bg: #0E1018;
+      --field-border: #8A90A6;
+      --field-invalid: #FFB4A9;
+      --field-placeholder: #A2A8BF;
+    }
+  }
+
+  /* Флажки, переключатели, ползунки и индикаторы браузер
+     рисует сам. Свойство accent-color задаёт им цвет проекта,
+     оставляя браузеру отрисовку и все её состояния, а
+     caret-color – цвет указателя ввода в поле. Оба
+     наследуются, поэтому объявлены один раз на корне. */
+  :root {
+    accent-color: var(--color-accent);
+    caret-color: var(--color-accent);
+  }
+}
+
+@layer components {
+  /* Текстовое поле, список и текстовая область: своя рамка,
+     фон, поля и скругление. Начертание и кегль поле уже
+     наследует от страницы – это делает правило сброса
+     `:where(input, button, textarea, select) { font: inherit }`.
+     Ширину задаёт колонка формы, а не атрибут size. */
+  #signup form :is(input:not([type="radio"], [type="checkbox"]), select, textarea) {
+    inline-size: 100%;
+    min-block-size: var(--field-size);
+    padding-block: var(--space-2xs);
+    padding-inline: var(--space-xs);
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius-s);
+    color: var(--color-text);
+    background-color: var(--field-bg);
+  }
+
+  /* Текстовая область тянется только по блочной оси:
+     растягивание по строке ломает колонку формы */
+  #signup form textarea {
+    resize: vertical;
+    min-block-size: 6rem;
+  }
+
+  /* Подсказка внутри поля – это текст, а не украшение:
+     цвет задан с запасом по контрасту. Значение opacity
+     возвращает единицу: часть браузеров приглушает
+     подсказку сверх заданного цвета. */
+  #signup form ::placeholder {
+    color: var(--field-placeholder);
+    opacity: 1;
+  }
+
+  /* Наведение подтверждает, что элемент отвечает на действие */
+  #signup form :is(input, select, textarea):hover:not(:disabled) {
+    border-color: var(--color-text);
+  }
+
+  /* Фокус с клавиатуры: кольцо снаружи рамки. Свойство
+     outline не входит в поток и соседей не сдвигает,
+     а outline-offset отодвигает кольцо от края поля.
+     Селектор :focus-visible срабатывает там, где браузер
+     считает подсветку нужной, – при работе с клавиатуры. */
+  #signup form :is(input, select, textarea, button):focus-visible {
+    outline: var(--ring-width) solid var(--color-accent);
+    outline-offset: var(--ring-offset);
+  }
+
+  /* Ошибка показана после работы с полем: :user-invalid
+     срабатывает, когда пользователь ввёл значение или ушёл
+     из поля, а :invalid – сразу, и пустое обязательное поле
+     краснеет до первого знака. Различие несёт не только
+     цвет: рамка становится толще. */
+  #signup form :user-invalid {
+    border-color: var(--field-invalid);
+    border-width: 2px;
+  }
+
+  /* Выключенное поле: приглушены и текст, и фон, и указатель */
+  #signup form :disabled {
+    color: color-mix(in oklab, var(--color-text) 55%, transparent);
+    background-color: color-mix(in oklab, var(--color-text) 8%, transparent);
+    cursor: not-allowed;
+  }
+
+  /* Поле только для чтения ввод принимает выделением,
+     но не правкой: фон отличается слабее, чем у выключенного */
+  #signup form :is(input, textarea):read-only:not(:disabled) {
+    background-color: color-mix(in oklab, var(--color-text) 4%, transparent);
+  }
+
+  /* Кнопка отправки работает по той же шкале, что поля:
+     высота области нажатия, скругление и интервалы общие */
+  #signup form button {
+    min-block-size: var(--field-size);
+    padding-inline: var(--space-m);
+    border: 1px solid transparent;
+    border-radius: var(--radius-s);
+    color: var(--color-bg);
+    background-color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  #signup form button:hover {
+    background-color: color-mix(in oklab, var(--color-accent) 85%, var(--color-text));
+  }
+}
+
+@layer base {
+  :root {
+    /* Размер элемента управления задан в em: он растёт вместе
+       с кеглем подписи, а не остаётся числом пикселей */
+    --control-size: 1.25em;
+    --control-mark: 0.6em;
+  }
+}
+
+@layer components {
+  /* Группа переключателей: рамка и подпись группы из тех же
+     токенов, что у поля, варианты – в столбец */
+  #signup form fieldset {
+    display: grid;
+    gap: var(--space-3xs);
+    margin: 0;
+    padding-block: var(--space-2xs) var(--space-xs);
+    padding-inline: var(--space-s);
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius-s);
+  }
+
+  #signup form legend {
+    padding-inline: var(--space-2xs);
+  }
+
+  /* Строка с флажком устроена иначе, чем строка с полем:
+     подпись стоит справа от элемента управления, а не над
+     ним. Селектор :has() отличает такую строку по тому,
+     что лежит внутри, и класс для этого не нужен. */
+  #signup form p:has(input[type="checkbox"]) {
+    display: flex;
+  }
+
+  /* Элемент управления стоит внутри label, поэтому областью
+     нажатия работает вся строка, включая подпись */
+  #signup form label:has(input:is([type="checkbox"], [type="radio"])) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    min-block-size: var(--field-size);
+    cursor: pointer;
+  }
+
+  /* Запись appearance: none убирает рисунок браузера целиком –
+     рамку, отметку, кольцо фокуса и действие accent-color.
+     Элемент при этом остаётся элементом управления: фокус,
+     подпись и роль в дереве доступности на месте, и всё
+     убранное нужно собрать заново.
+     Он перестаёт быть замещаемым элементом, и у него
+     появляется ::before, которым рисуют отметку.
+     Запись display: grid с выравниванием ставит отметку
+     в середину рамки без расчёта отступов. */
+  #signup form input:is([type="checkbox"], [type="radio"]) {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-content: center;
+    inline-size: var(--control-size);
+    block-size: var(--control-size);
+    margin: 0;
+    padding: 2px;
+    border: 2px solid var(--field-border);
+    border-radius: var(--radius-s);
+    background-color: var(--field-bg);
+  }
+
+  /* Переключатель круглый, флажок со скруглением из шкалы:
+     форма рамки сообщает, можно ли выбрать несколько */
+  #signup form input[type="radio"] {
+    border-radius: 50%;
+  }
+
+  /* Отметка: пустое содержимое, доля размера рамки и краска.
+     В неотмеченном состоянии она сжата в точку свойством
+     scale, а не удалена: так её появление останется ровным,
+     когда в следующем блоке к нему добавится переход. */
+  #signup form input:is([type="checkbox"], [type="radio"])::before {
+    content: "";
+    inline-size: var(--control-mark);
+    block-size: var(--control-mark);
+    background-color: var(--color-bg);
+    scale: 0;
+  }
+
+  /* Галочка собрана обрезкой: прямоугольник превращается
+     в ломаную линию, и отметка не зависит ни от шрифта,
+     ни от внешнего файла */
+  #signup form input[type="checkbox"]:not([role="switch"])::before {
+    clip-path: polygon(14% 44%, 0 60%, 40% 100%, 100% 18%, 86% 4%, 38% 70%);
+  }
+
+  #signup form input[type="radio"]::before {
+    border-radius: 50%;
+  }
+
+  /* Отмеченное состояние: рамка и фон берут акцентный цвет,
+     отметка разворачивается. Различие несёт не только цвет,
+     но и форма – отметка внутри рамки. */
+  #signup form input:is([type="checkbox"], [type="radio"]):checked {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+  }
+
+  #signup form input:is([type="checkbox"], [type="radio"]):checked::before {
+    scale: 1;
+  }
+
+  /* Неопределённое состояние флажка: ни отмечен, ни снят.
+     Его задаёт сценарий, но оформить его – задача стилей. */
+  #signup form input[type="checkbox"]:indeterminate {
+    border-color: var(--color-accent);
+  }
+
+  /* Кольцо фокуса ушло вместе с рисунком браузера
+     и задано заново – иначе элемент управления
+     перестаёт быть видимым для клавиатуры */
+  #signup form input:is([type="checkbox"], [type="radio"]):focus-visible {
+    outline: var(--ring-width) solid var(--color-accent);
+    outline-offset: var(--ring-offset);
+  }
+
+  #signup form input:is([type="checkbox"], [type="radio"]):disabled {
+    border-color: color-mix(in oklab, var(--field-border) 45%, transparent);
+    cursor: not-allowed;
+  }
+
+  /* Переключатель – тот же флажок, но дорожка шире, чем
+     выше, а отметка работает ползунком. Он виден и в снятом
+     состоянии, поэтому scale возвращает единицу, а
+     выравнивание сетки ставит его к началу дорожки. */
+  #signup form input[type="checkbox"][role="switch"] {
+    inline-size: calc(var(--control-size) * 2);
+    border-radius: var(--control-size);
+    place-content: center start;
+  }
+
+  #signup form input[type="checkbox"][role="switch"]::before {
+    inline-size: calc(var(--control-size) - 8px);
+    block-size: calc(var(--control-size) - 8px);
+    border-radius: 50%;
+    clip-path: none;
+    background-color: var(--field-border);
+    scale: 1;
+  }
+
+  /* Включённое состояние переставляет ползунок к концу
+     дорожки тем же выравниванием */
+  #signup form input[type="checkbox"][role="switch"]:checked {
+    place-content: center end;
+  }
+
+  #signup form input[type="checkbox"][role="switch"]:checked::before {
+    background-color: var(--color-bg);
+  }
+
+  /* Выбранный вариант выделен по строке целиком: :has()
+     поднимает состояние элемента управления к подписи,
+     и класс для этого не нужен */
+  #signup form label:has(input:checked) {
+    font-weight: 700;
+  }
+
+  /* В режиме принудительных цветов систему перебивать нельзя:
+     собственная отрисовка отключается, и браузер возвращает
+     свою – с цветами, которые выбрал пользователь */
+  @media (forced-colors: active) {
+    #signup form input:is([type="checkbox"], [type="radio"]) {
+      appearance: auto;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    /* Цвета состояний выведены из основного цвета, а не
+       заданы отдельными значениями: меняется акцент –
+       меняются вместе с ним наведение и нажатие */
+    --accent-hover: color-mix(in oklab, var(--color-accent) 82%, var(--color-text));
+    --accent-active: color-mix(in oklab, var(--color-accent) 64%, var(--color-text));
+    --state-surface: color-mix(in oklab, var(--color-accent) 12%, transparent);
+    --state-off: color-mix(in oklab, var(--color-text) 45%, transparent);
+  }
+}
+
+@layer components {
+  /* Обычное состояние – тоже состояние: от него считаются
+     остальные. В строке меню подчёркивание снято: роль
+     указателя на ссылку здесь выполняет место в навигации. */
+  header nav a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  /* Кольцо фокуса – одно на всю страницу, а не своё у каждого
+     блока: правило перечисляет то, что получает фокус.
+     Селектор :where() оставляет вес нулевым, поэтому правило
+     компонента перебивает его без !important. Состояние
+     :focus-visible, а не :focus: браузер сам решает, нужна
+     ли подсветка, и после нажатия мышью её не рисует. */
+  :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: var(--ring-width) solid var(--color-accent);
+    outline-offset: var(--ring-offset);
+  }
+
+  /* Фокус внутри строки формы: подпись отмечает поле,
+     с которым работают. Селектор :focus-within смотрит
+     не на сам элемент, а на то, есть ли фокус внутри него. */
+  #signup form p:focus-within label {
+    color: var(--color-accent);
+  }
+
+  /* Наведение описано внутри условия hover: hover. На экране
+     без указателя состояние :hover остаётся на элементе
+     после касания, и подсветка залипает до нажатия в другом
+     месте. Правила наведения, записанные в прошлых шагах,
+     переносятся в этот же блок. */
+  @media (hover: hover) {
+    header nav a:hover,
+    main a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .to-top:hover {
+      background-color: var(--accent-hover);
+    }
+
+    summary:hover {
+      color: var(--color-accent);
+    }
+  }
+
+  /* Нажатие – отклик на само действие: оно длится, пока
+     кнопка прижата, и в условии hover не нуждается, потому
+     что касание вызывает его тоже */
+  header nav a:active,
+  main a:active {
+    color: var(--accent-active);
+  }
+
+  .to-top:active {
+    background-color: var(--accent-active);
+  }
+
+  #signup form button:active {
+    background-color: var(--accent-active);
+  }
+
+  /* Посещённая ссылка: браузер допускает к ней только краску –
+     цвет текста, фона, рамки и кольца, – и ни одного свойства
+     раскладки. Иначе страница могла бы по размеру ссылки
+     прочитать историю посещений чужих адресов. */
+  main a:visited {
+    color: color-mix(in oklab, var(--color-accent) 55%, var(--color-text));
+  }
+
+  /* Ссылка на текущий раздел: состояние задано в разметке
+     атрибутом aria-current, и программа чтения с экрана
+     его называет. Различие несёт не только цвет: подложка
+     и подчёркивание видны и при дальтонизме, и в режиме
+     принудительных цветов. */
+  header nav a[aria-current="page"] {
+    color: var(--color-text);
+    background-color: var(--state-surface);
+    border-radius: var(--radius-s);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Цель перехода: :target выбирает элемент, чей id совпал
+     с частью адреса после решётки. Это единственный способ
+     показать стилями, куда именно привела ссылка. */
+  main :target {
+    outline: var(--ring-width) dashed var(--color-accent);
+    outline-offset: var(--space-2xs);
+  }
+
+  /* Недоступное действие помечено атрибутом aria-disabled,
+     а не disabled: кнопка остаётся в обходе с клавиатуры,
+     её находят, читают и узнают причину отказа. Выключенная
+     атрибутом disabled кнопка из обхода выпадает, и о ней
+     посетитель не узнаёт вовсе. */
+  #signup form button[aria-disabled="true"] {
+    color: var(--state-off);
+    border-color: var(--state-off);
+    background-color: transparent;
+    cursor: not-allowed;
+  }
+
+  /* У недоступного действия нет отклика ни на наведение,
+     ни на нажатие: отклик обещает результат, которого
+     не будет */
+  @media (hover: hover) {
+    #signup form button[aria-disabled="true"]:hover {
+      background-color: transparent;
+    }
+  }
+
+  #signup form button[aria-disabled="true"]:active {
+    background-color: transparent;
+  }
+
+  /* Ожидание ответа: состояние задаёт сценарий атрибутом
+     aria-busy, оформить его – задача стилей */
+  #signup form [aria-busy="true"] {
+    cursor: progress;
+  }
+}
+
+@layer base {
+  :root {
+    /* Шкала длительностей: короткий срок – на смену краски,
+       основной – на перемещение. Дольше 300 мс интерфейс
+       кажется медленным, короче 100 – изменение незаметно. */
+    --dur-fast: 120ms;
+    --dur-base: 200ms;
+
+    /* Замедление к концу: изменение начинается быстро и
+       останавливается плавно – так движение выглядит
+       отзывчивым, а не тягучим */
+    --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  /* Прокрутку к якорю браузер доводит сам, и сценарий для
+     этого не нужен. Свободное место над целью перехода
+     задано в шаге позиционирования свойством
+     scroll-padding-block-start. */
+  :root {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Переход задан в обычном состоянии, а не в :hover: тогда
+     он работает в обе стороны – и когда указатель приходит,
+     и когда уходит. Свойства перечислены по именам: запись
+     all втягивает в переход и то, что меняется вместе
+     с темой, раскладкой и шириной окна. */
+  :where(a, button, summary) {
+    transition: color var(--dur-fast) var(--ease-out),
+                background-color var(--dur-fast) var(--ease-out),
+                text-decoration-color var(--dur-fast) var(--ease-out);
+  }
+
+  #signup form :is(input, select, textarea) {
+    transition: border-color var(--dur-fast) var(--ease-out),
+                background-color var(--dur-fast) var(--ease-out);
+  }
+
+  /* Отметка флажка в шаге css-24 сжата свойством scale, а не
+     удалена, – именно для того, чтобы её появление можно
+     было растянуть во времени. Свойство scale браузер
+     считает на этапе композиции, и раскладка при таком
+     переходе не пересчитывается. */
+  #signup form input:is([type="checkbox"], [type="radio"])::before {
+    transition: scale var(--dur-fast) var(--ease-out);
+  }
+
+  /* Ползунок переключателя переставлен смещением, а не
+     выравниванием: у place-content промежуточных значений
+     нет – это дискретное свойство, и переход ему не
+     поддаётся. Поэтому выравнивание остаётся прежним
+     в обоих состояниях, а положение задаёт translate. */
+  #signup form input[type="checkbox"][role="switch"]::before {
+    translate: 0;
+    transition: translate var(--dur-base) var(--ease-out),
+                background-color var(--dur-fast) var(--ease-out);
+  }
+
+  #signup form input[type="checkbox"][role="switch"]:checked {
+    place-content: center start;
+  }
+
+  /* Длина пути равна размеру рамки: дорожка вдвое шире
+     рамки, ползунок на столько же уже её внутренней части */
+  #signup form input[type="checkbox"][role="switch"]:checked::before {
+    translate: var(--control-size);
+  }
+
+  /* Ключевые кадры описывают ход изменения, а свойство
+     animation связывает их с элементом. Кадр to не записан:
+     конечные значения берутся из самого правила, и анимация
+     ничего не переопределяет после себя. */
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+
+  /* Ответ появляется один раз при раскрытии блока: анимация
+     запускается в тот момент, когда к элементу начинает
+     подходить селектор */
+  details[open] > :not(summary) {
+    animation: reveal var(--dur-base) var(--ease-out);
+  }
+}
+
+/* Отказ от движения – системная настройка, и включают её не
+   из прихоти: от движения на экране бывает дурно, и оно
+   мешает удерживать внимание. Один блок выключает движение
+   во всём проекте. Длительность не ноль, а одна миллисекунда:
+   события transitionend и animationend продолжают приходить,
+   и сценарии, которые их ждут, не ломаются. Блок стоит вне
+   каскадных слоёв, поэтому перебивает правила внутри них. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  :root {
+    scroll-behavior: auto;
+  }
+}
